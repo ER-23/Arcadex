@@ -104,7 +104,7 @@ function FormularioProducto({ onGuardar, onCerrar, productoEditar }) {
                         Cerrar
                     </button>
 
-                    <button type="submit">Enviar</button>
+                    <button className="boton-primario" type="submit">Enviar</button>
                 </div>
             </form>
         </article>
