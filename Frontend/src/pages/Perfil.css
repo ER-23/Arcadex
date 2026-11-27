@@ -1,0 +1,87 @@
+.perfil {
+    width: 90%;
+    max-width: 550px;
+    margin: 50px auto;
+}
+
+.perfil-contenido {
+    padding: 35px;
+    text-align: center;
+    background: linear-gradient(145deg, #151526, #10101d);
+    border: 1px solid #414164;
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(121, 40, 202, 0.15);
+}
+
+.perfil-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0b0b16;
+    border: 1px solid #783cff;
+    border-radius: 50%;
+    font-size: 35px;
+}
+
+.perfil {
+    color: #ffffff;
+}
+
+.perfil-descripcion {
+    margin-bottom: 30px;
+}
+
+.perfil-informacion,
+.perfil-sesion {
+    padding: 20px;
+    margin-top: 20px;
+    text-align: left;
+    background: #151526;
+    border: 1px solid #292947;
+    border-radius: 12px;
+}
+
+.perfil-informacion h2,
+.perfil-sesion h2 {
+    margin-top: 0;
+}
+
+.perfil-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 0px;
+}
+
+.perfil-dato {
+    padding: 12px;
+    background-color: #151526;
+    border: 1px solid #292947;
+    border-radius: 10px;
+}
+
+.perfil-dato dt {
+    color: #a970ff;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.perfil-dato dd {
+    color: #eeeeff;
+    margin: 0;
+}
+
+.perfil-sesion p {
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.perfil-cerrar {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+}

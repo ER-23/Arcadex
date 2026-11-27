@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { iniciarSesion, crearUsuario } from "../services/authService";
+import { useAuth } from "../context/AuthContext";
+
 import "./Login.css";
 
 function Login() {
+    const { actualizarUsuario } = useAuth();
     const navigate = useNavigate();
 
     const [modo, setModo] = useState("login");
@@ -29,6 +32,8 @@ function Login() {
                     correo,
                     password
                 });
+
+                actualizarUsuario();
 
                 navigate("/");
 

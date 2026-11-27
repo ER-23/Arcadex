@@ -1,48 +1,41 @@
-import { useNavigate } from "react-router-dom";
+import { replace, useNavigate } from "react-router-dom";
 import { cerrarSesion } from "../services/authService.js";
 import "./CerrarSesion.css";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function CerrarSesion() {
+
     const navigate = useNavigate();
+    const { cerrarSesion } = useAuth();
 
     const confirmarCierre = () => {
         cerrarSesion();
-        navigate("/login");
-    };
-
-    const cancelarCierre = () => {
-        navigate("/productos");
+        navigate("/", { replace: true });
     };
 
     return (
         <main className="cerrar-sesion">
             <div className="cerrar-sesion-contenido">
-                <div className="cerrar-sesion-icono">
-                    <span>↪</span>
-                </div>
 
-                <h1>¿Quieres cerrar sesión?</h1>
+                <h2>¿Quieres cerrar sesión?</h2>
 
                 <p>
-                    Tu sesión actual está activa. 
-                    Si decides salir, tendrás que iniciar 
-                    sesión nuevamente para acceder a tu cuenta.
+                    Tu sesión está activa. 
+                    ¿Estás seguro de que deseas salir de tu cuenta?
                 </p>
 
-                <div className="cerrar-sesion-botones">
+                <div className="botones-columna">
                     <button 
-                        className="btn-cerrar"
+                        className="boton-primario"
                         onClick={confirmarCierre}
                     >
-
                         Cerrar sesión
                     </button>
 
                     <button
-                        className="btn-cancelar"
-                        onClick={cancelarCierre}
+                        className="boton-secundario"
+                        onClick={() => navigate("/perfil")}
                     >
-
                         Cancelar
                     </button>
                 </div>
