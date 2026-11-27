@@ -9,6 +9,7 @@ function Navbar() {
                 <Link to="/">Inicio</Link>
                 <Link to="/productos">Productos</Link>
                 <Link to="/login">Usuario</Link>
+                <Link to="/cerrar-sesion">Cerrar sesión</Link>
             </div>
         </nav>
     )

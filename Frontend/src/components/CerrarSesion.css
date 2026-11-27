@@ -1,0 +1,77 @@
+
+.cerrar-sesion {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.cerrar-sesion-contenido {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    text-align: center;
+    background: #202020;
+    border-radius: 16px;
+    color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+.cerrar-sesion-icono {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #343434;
+    border-radius: 50%;
+    font-size: 40px;
+}
+
+.cerrar-sesion-contenido h1 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.cerrar-sesion-contenido p {
+    color: #bbbbbb;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.cerrar-sesion-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cerrar-sesion-botones button {
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cerrar {
+    background: #e85d35;
+    color: white;
+}
+
+.btn-cerrar:hover {
+    background: #c94725;
+}
+
+.btn-cancelar {
+    background: transparent;
+    color: white;
+    border: 1px solid #555 !important;
+}
+
+.btn-cancelar:hover {
+    background: #343434;
+}
