@@ -12,7 +12,7 @@ import CerrarSesion from "./components/CerrarSesion";
 
 //estilos globales
 import './App.css';
-import "./styles/tarjetas.css"
+import "./styles/Tarjetas.css"
 import "./styles/formularios.css";
 import "./styles/botones.css";
 
