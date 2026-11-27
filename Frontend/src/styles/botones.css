@@ -1,4 +1,4 @@
-button {
+.boton-primario {
   background: linear-gradient(90deg, #6035d9, #a52bdb);
   color: white;
   border: none;
@@ -9,16 +9,24 @@ button {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-button:hover {
+.boton-primario:hover {
   transform: scale(1.04);
   box-shadow: 0 0 15px #7928ca;
 }
 
 .boton-negativo {
   background: linear-gradient(90deg, #7F0000, #FF0000);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .boton-negativo:hover {
+  transform: scale(1.04);
   box-shadow: 0 0 15px #BD0003;
 }
 
@@ -26,17 +34,4 @@ button:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.opciones-radio {
-  display: flex;
-  flex-direction: column;
-}
-
-.opciones-radio label{
-  color: #ffffff;
-}
-
-textarea {
-  resize: vertical;
 }

@@ -54,3 +54,16 @@ fieldset legend {
   padding: 0;
   color: #55d9ff;
 }
+
+.opciones-radio {
+  display: flex;
+  flex-direction: column;
+}
+
+.opciones-radio label{
+  color: #ffffff;
+}
+
+textarea {
+  resize: vertical;
+}
