@@ -1,0 +1,56 @@
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 25px;
+  background-color: #151526;
+  border: 1px solid #292947;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: #55d9ff;
+}
+
+input:not([type="radio"]), 
+textarea {
+  display: block;
+  width: 95%;
+  margin-bottom: 20px;
+  padding: 12px;
+  background-color: #0b0b16;
+  color: #ffffff;
+  border: 1px solid #414164;
+  border-radius: 6px;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #8a4dff;
+  border-color: #55d9ff;
+}
+
+input[type="radio"] {
+  display: inline-block;
+  width: auto;
+  margin-bottom: 20px;
+  padding: 0;
+  background-color: transparent;
+  border: initial;
+  border-radius: 50%;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+fieldset legend {
+  display: block;
+  margin-bottom: 10px;
+  padding: 0;
+  color: #55d9ff;
+}

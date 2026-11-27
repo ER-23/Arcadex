@@ -1,11 +1,18 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom"
-import './App.css'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import Inicio from './pages/Inicio'
-import Productos from "./pages/Productos"
-import Login from "./pages/Login"
-import CerrarSesion from "./components/CerrarSesion"
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+//direcciones url
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Inicio from './pages/Inicio';
+import Productos from "./pages/Productos";
+import Login from "./pages/Login";
+import CerrarSesion from "./components/CerrarSesion";
+
+//estilos globales
+import './App.css';
+import "./styles/tarjetas.css"
+import "./styles/formularios.css";
+import "./styles/botones.css";
 
 function App() {
   return (

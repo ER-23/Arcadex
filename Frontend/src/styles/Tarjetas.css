@@ -1,0 +1,31 @@
+.tarjeta {
+  background-color: #151526;
+  border: 1px solid #292947;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px 0;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+  border-color: #8a4dff;
+}
+
+.tarjeta img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+.tarjeta h3 {
+  text-align: center;
+}
+
+.tarjeta p {
+  color: #c9c9dc;
+  text-align: center;
+}

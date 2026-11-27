@@ -1,6 +1,7 @@
 import youtube from "../assets/YoutubeLogo.png"
 import tiktok from "../assets/TiktokLogo.png"
 import facebook from "../assets/FacebookLogo.png"
+import "./Footer.css";
 
 function Footer() {
     return(

@@ -4,6 +4,8 @@ import { obtenerProductos, crearProducto, actualizarProducto, eliminarProducto }
 import FormularioProducto from "../components/FormularioProducto";
 import { obtenerToken } from "../services/authService";
 
+import "./Productos.css";
+
 function Productos () {
     const token = obtenerToken();
     const [popupAbierto, setPopupAbierto] = useState(false);

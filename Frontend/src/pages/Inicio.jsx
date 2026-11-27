@@ -1,6 +1,7 @@
-import torneo from "../assets/Torneo.jpg"
-import consolasJuegos from "../assets/ConsolasYJuegos.jpeg"
-import accesorios from "../assets/Accesorios.jpg"
+import torneo from "../assets/Torneo.jpg";
+import consolasJuegos from "../assets/ConsolasYJuegos.jpeg";
+import accesorios from "../assets/Accesorios.jpg";
+import "./Inicio.css";
 
 function Inicio() {
     return(

@@ -1,0 +1,16 @@
+.mision-vision {
+  display: flex;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.mision-vision article {
+  flex: 1;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .mision-vision {
+    flex-direction: column;
+  }
+}

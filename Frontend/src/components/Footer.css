@@ -1,0 +1,16 @@
+#redes {
+  margin-bottom: 24px;
+}
+
+#redes h2 {
+  color: #c4c4d4;
+  font-size: 1rem;
+}
+
+.redes-img {
+  width: 5%;
+  min-width: 28px;
+  max-width: 62px;
+  margin: 0 2%;
+}
+
