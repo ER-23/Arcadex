@@ -99,7 +99,7 @@ function Productos () {
                 
                     {token && (
                         <article>
-                            <button onClick={() => {
+                            <button className="boton-primario" onClick={() => {
                                 setEditandoProducto(null);
                                 setPopupAbierto(true);
                             }}>

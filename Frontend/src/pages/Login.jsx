@@ -120,7 +120,7 @@ function Login() {
                     {error && <p className="login-mensaje login-error">{error}</p>}
                     {mensaje && <p className="login-mensaje login-exito">{mensaje}</p>}
 
-                    <button type="submit" disabled={cargando}>
+                    <button className="boton-primario" type="submit" disabled={cargando}>
                         {cargando 
                             ? "Ingresando..." 
                             : "Iniciar sesión"}

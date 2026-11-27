@@ -15,7 +15,7 @@ function ProductoCard({ id, nombre, precio, cantidad, tipo, onEditar, onEliminar
             {token && (
                 <div className="botones-opuestos">
                     <button className="boton-negativo" onClick={() => onEliminar(id)}>Eliminar</button>
-                    <button className="boton-intermedio" onClick={onEditar}>Editar</button>
+                    <button className="boton-primario" onClick={onEditar}>Editar</button>
                 </div>
             )}
             

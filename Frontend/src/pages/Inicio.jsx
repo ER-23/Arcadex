@@ -92,7 +92,7 @@ function Inicio() {
                     <label htmlFor="mensaje">Escribe tu mensaje:</label>
                     <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
 
-                    <button type="submit">Enviar</button>
+                    <button className="boton-primario" type="submit">Enviar</button>
                 </form>
             </section>
         </>
