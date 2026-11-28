@@ -3,10 +3,12 @@ import ProductoCard from "../components/ProductoCard";
 import { obtenerProductos, crearProducto, actualizarProducto, eliminarProducto } from "../services/productoService";
 import FormularioProducto from "../components/FormularioProducto";
 import { obtenerUsuario } from "../services/authService";
+import { useCarrito } from "../context/useCarrito";
 
 import "./Productos.css";
 
 function Productos () {
+    const { agregarProducto } = useCarrito();
     const usuario = obtenerUsuario();
 
     const esAdmin = usuario?.rol === "admin";
@@ -144,6 +146,7 @@ function Productos () {
                             esAdmin={esAdmin}
                             onEditar={() => abrirEdicion(producto)}
                             onEliminar={manejarEliminar}
+                            onAgregar={agregarProducto}
                         />
                     ))}
 

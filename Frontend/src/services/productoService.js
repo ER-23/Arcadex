@@ -35,7 +35,7 @@ export async function crearProducto(producto) {
 }
 
 export async function actualizarProducto(id, producto) {
-    const respuesta = await PRODUCTO_URL(`${API_URL}/${id}`, {
+    const respuesta = await fetch(`${PRODUCTO_URL}/${id}`, {
         method: "PUT",
         headers: obtenerHeaders(),
         body: JSON.stringify(producto)
@@ -49,7 +49,7 @@ export async function actualizarProducto(id, producto) {
 }
 
 export async function eliminarProducto(id) {
-    const respuesta =  await PRODUCTO_URL(`${API_URL}/${id}`, {
+    const respuesta =  await fetch(`${PRODUCTO_URL}/${id}`, {
         method:"DELETE",
         headers: obtenerHeaders()
     });

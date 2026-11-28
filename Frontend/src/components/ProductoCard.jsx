@@ -1,6 +1,17 @@
+import { useState } from "react";
 import "./ProductoCard.css";
 
-function ProductoCard({ id, nombre, precio, cantidad, tipo, esAdmin, onEditar, onEliminar }) {
+function ProductoCard({ id, nombre, precio, cantidad, tipo, esAdmin, onEditar, onEliminar, onAgregar }) {
+
+    const [mensaje, setMensaje] = useState("");
+
+    function manejarAgregar() {
+        const resultado = onAgregar({
+            id, nombre, precio, cantidad, tipo
+        });
+
+        setMensaje(resultado.mensaje);
+    }
 
     return (
         <article className="tarjeta">
@@ -17,9 +28,18 @@ function ProductoCard({ id, nombre, precio, cantidad, tipo, esAdmin, onEditar, o
                     <button className="boton-primario" onClick={onEditar}>Editar</button>
                 </div>
             )}
-            
+
+            <button 
+                className="boton-secundario" 
+                onClick={manejarAgregar} 
+                disabled={cantidad <= 0}
+            >
+                {cantidad > 0 ? "Agregar al carrito" : "Agotado"}
+            </button>
+
+            {mensaje && <p role="status">{mensaje}</p>}
         </article>
-    )
+    );
 }
 
 export default ProductoCard
