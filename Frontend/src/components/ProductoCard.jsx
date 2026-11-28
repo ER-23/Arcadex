@@ -30,7 +30,7 @@ function ProductoCard({ id, nombre, precio, cantidad, tipo, esAdmin, onEditar, o
             )}
 
             <button 
-                className="boton-secundario" 
+                className="boton-secundario todo-ancho" 
                 onClick={manejarAgregar} 
                 disabled={cantidad <= 0}
             >

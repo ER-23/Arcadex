@@ -1,0 +1,92 @@
+
+.resultado-pago {
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.resultado-contenido {
+    width: 100%;
+    max-width: 600px;
+    padding: 40px;
+    text-align: center;
+    background: linear-gradient(145deg, #15152b, #201333);
+    border: 1px solid #393052;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(121, 40, 202, 0.15);
+}
+
+.resultado-contenido h2 {
+    margin: 20px 0 12px;
+}
+
+.resultado-contenido p {
+    color: #ccccdf;
+}
+
+.resultado-icono {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    border-radius: 50%;
+    font-size: 3rem;
+    font-weight: bold;
+    background-color: #292044;
+}
+
+.resultado-contenido.exitoso .resultado-icono {
+    color: #6dffad;
+    border: 2px solid #32bd78;
+}
+
+.resultado-contenido.fallido .resultado-icono {
+    color: #ff7777;
+    border: 2px solid #d83d3d;
+}
+
+.resultado-contenido.pendiente .resultado-icono {
+    color: #e2bdff;
+    border: 2px solid #9855d8;
+}
+
+.datos-orden {
+    margin: 25px 0;
+    padding: 15px;
+    text-align: left;
+    background-color: #10101d;
+    border: 1px solid #393052;
+    border-radius: 8px;
+}
+
+.datos-orden p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.resultado-contenido a,
+.resultado-contenido button {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+}
+
+.resultado-contenido button {
+    margin-right: 10px;
+}
+
+@media (max-width: 600px) {
+    .resultado-contenido {
+        padding: 25px 18px;
+    }
+
+    .resultado-contenido button,
+    .resultado-contenido a {
+        width: 100%;
+        margin: 8px 0;
+    }
+}

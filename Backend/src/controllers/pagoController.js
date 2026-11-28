@@ -115,7 +115,16 @@ export const crearOrden = async (req, res, next) => {
                 payer: {
                     email: usuario.correo
                 },
-                items: itemsMercadoPago
+                items: itemsMercadoPago,
+
+                config: {
+                    online: {
+                        success_url: `${process.env.FRONTEND_URL}/pago/exito`,
+                        failure_url: `${process.env.FRONTEND_URL}/pago/fallo`,
+                        pending_url: `${process.env.FRONTEND_URL}/pago/pendiente`,
+                        auto_return: "all"
+                    }
+                }
             },
             idempotencyKey
         );

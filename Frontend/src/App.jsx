@@ -11,6 +11,9 @@ import Login from "./pages/Login";
 import Perfil from "./pages/Perfil";
 import CerrarSesion from "./components/CerrarSesion";
 import Carrito from "./pages/Carrito";
+import PagoExitoso from "./pages/PagoExitoso";
+import PagoFallido from "./pages/PagoFallido";
+import PagoPendiente from "./pages/PagoPendiente";
 
 //estilos globales
 import './App.css';
@@ -33,6 +36,10 @@ function App() {
             <Route path="/perfil" element={<Perfil />}></Route>
             <Route path="/cerrar-sesion" element={<CerrarSesion />} />
             <Route path="/carrito" element={<Carrito />} />
+            
+            <Route path="/pago/exito" element={<PagoExitoso />} />
+            <Route path="/pago/fallo" element={<PagoFallido />} />
+            <Route path="/pago/pendiente" element={<PagoPendiente />} />
           </Routes>
 
           <Footer />
