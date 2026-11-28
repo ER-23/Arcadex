@@ -6,7 +6,7 @@ import Usuario from "../models/Usuario.js";
 import Producto from "../models/Producto.js";
 import Orden from "../models/Orden.js";
 
-import { crearOrdenMercadoPago } from "../config/mercadopPago.js";
+import { crearOrdenMercadoPago } from "../config/mercadoPago.js";
 
 export const crearOrden = async (req, res, next) => {
     try {
