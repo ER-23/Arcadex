@@ -30,14 +30,14 @@ function ProductoCard({ id, nombre, precio, cantidad, tipo, esAdmin, onEditar, o
             )}
 
             <button 
-                className="boton-secundario todo-ancho" 
+                className="boton-primario todo-ancho" 
                 onClick={manejarAgregar} 
                 disabled={cantidad <= 0}
             >
                 {cantidad > 0 ? "Agregar al carrito" : "Agotado"}
             </button>
 
-            {mensaje && <p role="status">{mensaje}</p>}
+            {mensaje && <p role="status" className="mensaje">{mensaje}</p>}
         </article>
     );
 }

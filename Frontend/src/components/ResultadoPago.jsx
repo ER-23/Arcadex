@@ -40,7 +40,8 @@ function ResultadoPago() {
 
                 <p>{mensaje}</p>
 
-                <Link to="/productos" className="boton-primario">
+                <div className="botones-columna">
+                    <Link to="/productos" className="boton-primario">
                     Seguir comprando
                 </Link>
 
@@ -49,6 +50,7 @@ function ResultadoPago() {
                         Volver al carrito
                     </Link>
                 )}
+                </div>
             </div>
         </main>
     );
