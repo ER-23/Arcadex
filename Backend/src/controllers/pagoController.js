@@ -187,7 +187,7 @@ export const procesarWebhook = async (req, res, next) => {
         if (
             ordenMP.id !== orderId ||
             ordenMP.external_reference !== ordenLocal.referenciaExterna ||
-            ordenMP.currency_id !== "MXN" ||
+            ordenMP.country_code !== "MEX" ||
             !Number.isFinite(totalMP) ||
             totalMP !== totalLocal
         ) {
