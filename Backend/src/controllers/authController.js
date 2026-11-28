@@ -37,7 +37,8 @@ export const iniciarSesion = async (req, res, next) => {
             usuario: {
                 id: usuario._id,
                 nombre: usuario.nombre,
-                correo: usuario.correo
+                correo: usuario.correo,
+                rol: usuario.rol
             }
         });
     } catch (error) {
@@ -76,7 +77,8 @@ export const crearUsuario = async (req, res, next) => {
         const nuevoUsuario = await Usuario.create({
             nombre,
             correo,
-            password: passwordEncriptada
+            password: passwordEncriptada,
+            rol: "user"
         });
 
         res.status(201).json({
@@ -84,7 +86,8 @@ export const crearUsuario = async (req, res, next) => {
             usuario: {
                 id: nuevoUsuario._id,
                 nombre: nuevoUsuario.nombre,
-                correo: nuevoUsuario.correo
+                correo: nuevoUsuario.correo,
+                rol: nuevoUsuario.rol
             }
         });
 
