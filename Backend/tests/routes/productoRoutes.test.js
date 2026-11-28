@@ -29,7 +29,8 @@ function simularAdministrador() {
 }
 
 describe("Rutas de productos", () => {
-    test("GET /api/productos debe devolver todos los productos", async () => {
+    test("GET /api/productos debe devolver los productos con paginación predeterminada", async () => {
+
         const productosSimulados = [
             {
                 _id: "123",
@@ -47,14 +48,66 @@ describe("Rutas de productos", () => {
             }
         ];
 
-        jest.spyOn(Producto, "find").mockResolvedValue(productosSimulados);
+        const consulta = {
+            skip: jest.fn().mockReturnThis(),
+            limit: jest.fn().mockResolvedValue(productosSimulados)
+        };
 
-        const respuesta = await request(app).get("/api/productos");
+        jest.spyOn(Producto, "find").mockReturnValue(consulta);
+        jest.spyOn(Producto, "countDocuments").mockResolvedValue(2);
+
+        const respuesta = await request(app)
+            .get("/api/productos");
 
         expect(respuesta.status).toBe(200);
 
-        expect(respuesta.body).toEqual(productosSimulados);
+        expect(consulta.skip).toHaveBeenCalledWith(0);
+        expect(consulta.limit).toHaveBeenCalledWith(9);
+
+        expect(respuesta.body).toEqual({
+            productos: productosSimulados,
+            paginaActual: 1,
+            totalPaginas: 1,
+            totalProductos: 2
+        });
     });
+
+    test("GET /api/productos debe devolver los productos de la página solicitada", async () => {
+
+        const productosSimulados = [
+            {
+                _id: "789",
+                nombre: "Mario Kart 8 Deluxe",
+                precio: 1000,
+                cantidad: 15,
+                tipo: "juegos"
+            }
+        ];
+
+        const consulta = {
+            skip: jest.fn().mockReturnThis(),
+            limit: jest.fn().mockResolvedValue(productosSimulados)
+        };
+
+        jest.spyOn(Producto, "find").mockReturnValue(consulta);
+        jest.spyOn(Producto, "countDocuments").mockResolvedValue(20);
+
+        const respuesta = await request(app)
+            .get("/api/productos?page=2&limit=5");
+
+        expect(respuesta.status).toBe(200);
+
+        expect(consulta.skip).toHaveBeenCalledWith(5);
+        expect(consulta.limit).toHaveBeenCalledWith(5);
+
+        expect(respuesta.body).toEqual({
+            productos: productosSimulados,
+            paginaActual: 2,
+            totalPaginas: 4,
+            totalProductos: 20
+        });
+    });
+
 
     test("GET /api/productos/:id debe devolver un producto", async () => {
         const productoSimulado = {

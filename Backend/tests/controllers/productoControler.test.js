@@ -13,9 +13,8 @@ afterEach(() => {
 });
 
 describe("Controlador de productos", () => {
-    test("Debe devolver todos los productos", async () => {
+    test("Debe devolver los productos de la primera página con valores predeterminados", async () => {
 
-        //Simulamos los productos de MongoDB
         const productos = [
             {
                 nombre: "Minecraft",
@@ -31,64 +30,93 @@ describe("Controlador de productos", () => {
             }
         ];
 
-        //Simulamos find
-        jest.spyOn(Producto, "find").mockResolvedValue(productos);
+        // Simulamos la cadena de consultas de Mongoose
+        const consulta = {
+            skip: jest.fn().mockReturnThis(),
+            limit: jest.fn().mockResolvedValue(productos)
+        };
 
-        //simulamos req, res y next
-        const req = {};
+        jest.spyOn(Producto, "find").mockReturnValue(consulta);
+        jest.spyOn(Producto, "countDocuments").mockResolvedValue(2);
 
-        const  res = {
+        const req = {
+            query: {}
+        };
+
+        const res = {
             status: jest.fn().mockReturnThis(),
             json: jest.fn()
         };
 
         const next = jest.fn();
 
-        //Ejecutamos el controlador
         await obtenerProductos(req, res, next);
 
-        //Comprobamos los resultados
         expect(Producto.find).toHaveBeenCalled();
+
+        expect(consulta.skip).toHaveBeenCalledWith(0);
+        expect(consulta.limit).toHaveBeenCalledWith(9);
+
+        expect(Producto.countDocuments).toHaveBeenCalled();
 
         expect(res.status).toHaveBeenCalledWith(200);
 
-        expect(res.json).toHaveBeenCalledWith(
-            productos
-        );
+        expect(res.json).toHaveBeenCalledWith({
+            productos,
+            paginaActual: 1,
+            totalPaginas: 1,
+            totalProductos: 2
+        });
 
         expect(next).not.toHaveBeenCalled();
     });
 
-    test("Debe devolver un producto cuando existe", async () => {
+    test("Debe devolver los productos de la página solicitada", async () => {
 
-        const productoSimulado = {
-            _id: "123",
-            nombre: "Minecraft",
-            precio: 500,
-            cantidad: 10,
-            tipo: "juegos"
+        const productos = [
+            {
+                nombre: "Mario Kart 8 Deluxe",
+                precio: 1000,
+                cantidad: 15,
+                tipo: "juegos"
+            }
+        ];
+
+        const consulta = {
+            skip: jest.fn().mockReturnThis(),
+            limit: jest.fn().mockResolvedValue(productos)
         };
 
-        jest.spyOn(Producto, "findById").mockResolvedValue(productoSimulado);
+        jest.spyOn(Producto, "find").mockReturnValue(consulta);
+        jest.spyOn(Producto, "countDocuments").mockResolvedValue(20);
 
         const req = {
-            params: { id: "123" }
+            query: {
+                page: "2",
+                limit: "5"
+            }
         };
 
         const res = {
-            status:jest.fn().mockReturnThis(),
+            status: jest.fn().mockReturnThis(),
             json: jest.fn()
         };
 
         const next = jest.fn();
 
-        await obtenerProducto(req, res, next);
+        await obtenerProductos(req, res, next);
 
-        expect(Producto.findById).toHaveBeenCalledWith("123");
+        expect(consulta.skip).toHaveBeenCalledWith(5);
+        expect(consulta.limit).toHaveBeenCalledWith(5);
 
         expect(res.status).toHaveBeenCalledWith(200);
 
-        expect(res.json).toHaveBeenCalledWith(productoSimulado);
+        expect(res.json).toHaveBeenCalledWith({
+            productos,
+            paginaActual: 2,
+            totalPaginas: 4,
+            totalProductos: 20
+        });
 
         expect(next).not.toHaveBeenCalled();
     });
