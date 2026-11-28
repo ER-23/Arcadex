@@ -10,10 +10,12 @@ function obtenerHeaders() {
     }
 }
 
-export async function obtenerProductos() {
-    const respuesta = await fetch(PRODUCTO_URL);
+export async function obtenerProductos(pagina = 1, limite = 9) {
+    const respuesta = await fetch(
+        `${PRODUCTO_URL}?page=${pagina}&limit=${limite}`
+    );
 
-    if(!respuesta.ok) {
+    if (!respuesta.ok) {
         throw new Error("No se pudieron obtener los productos.");
     }
 

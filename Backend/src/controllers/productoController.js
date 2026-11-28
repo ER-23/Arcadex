@@ -1,11 +1,28 @@
 import Producto from "../models/Producto.js";
 
-//Obtener todos los productos
-export const obtenerProductos = async (req,res, next) => {
+//Obtener productos con paginación
+export const obtenerProductos = async (req, res, next) => {
     try {
-        const productos = await Producto.find();
+        const pagina = Math.max(1, parseInt(req.query.page) || 1);
+        const limite = Math.min(50, Math.max(1, parseInt(req.query.limit) || 9));
 
-        res.status(200).json(productos);
+        const saltar = (pagina - 1) * limite;
+
+        const productos = await Producto.find()
+            .skip(saltar)
+            .limit(limite);
+
+        const totalProductos = await Producto.countDocuments();
+
+        const totalPaginas = Math.ceil(totalProductos / limite);
+
+        res.status(200).json({
+            productos,
+            paginaActual: pagina,
+            totalPaginas,
+            totalProductos
+        });
+
     } catch (error) {
         next(error);
     }
