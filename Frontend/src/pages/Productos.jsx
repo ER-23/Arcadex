@@ -2,12 +2,15 @@ import { useState, useEffect } from "react"
 import ProductoCard from "../components/ProductoCard";
 import { obtenerProductos, crearProducto, actualizarProducto, eliminarProducto } from "../services/productoService";
 import FormularioProducto from "../components/FormularioProducto";
-import { obtenerToken } from "../services/authService";
+import { obtenerUsuario } from "../services/authService";
 
 import "./Productos.css";
 
 function Productos () {
-    const token = obtenerToken();
+    const usuario = obtenerUsuario();
+
+    const esAdmin = usuario?.rol === "admin";
+
     const [popupAbierto, setPopupAbierto] = useState(false);
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
@@ -97,18 +100,18 @@ function Productos () {
                 </article>
 
                 
-                    {token && (
+                    {esAdmin && (
                         <article>
                             <button className="boton-primario" onClick={() => {
                                 setEditandoProducto(null);
                                 setPopupAbierto(true);
-                            }}>
+                            }}
+                            >
                                 Añadir producto
                             </button>
                         </article>
                     )}
                     
-                
             </header>
 
             <main>
@@ -138,6 +141,7 @@ function Productos () {
                             precio={producto.precio}
                             cantidad={producto.cantidad}
                             tipo={producto.tipo}
+                            esAdmin={esAdmin}
                             onEditar={() => abrirEdicion(producto)}
                             onEliminar={manejarEliminar}
                         />

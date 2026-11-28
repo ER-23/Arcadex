@@ -46,6 +46,11 @@ export function obtenerToken() {
     return sessionStorage.getItem("token");
 }
 
+export function obtenerUsuario() {
+    const usuario = sessionStorage.getItem("usuario");
+    return usuario ? JSON.parse(usuario) : null;
+}
+
 export function cerrarSesion() {
     sessionStorage.removeItem("token");
     sessionStorage.removeItem("usuario");
