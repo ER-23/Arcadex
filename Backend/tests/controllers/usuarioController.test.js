@@ -19,7 +19,8 @@ describe("Controlador de usuarios", () => {
             _id: "123",
             nombre: "Admin",
             correo: "admin@arcadex.com",
-            password: "password_encriptado"
+            password: "password_encriptado",
+            rol:"admin"
         };
 
         jest.spyOn(Usuario,"findOne").mockResolvedValue(usuarioSimulado);
@@ -53,7 +54,8 @@ describe("Controlador de usuarios", () => {
             usuario: {
                 id: "123",
                 nombre: "Admin",
-                correo: "admin@arcadex.com"
+                correo: "admin@arcadex.com",
+                rol:"admin"
             }
         });
 
@@ -106,7 +108,8 @@ describe("Controlador de usuarios", () => {
             _id: "123",
             nombre: "Admin",
             correo: "admin@arcadex.com",
-            password: "password_encriptado"
+            password: "password_encriptado",
+            rol:"admin"
         };
 
         jest.spyOn(Usuario, "findOne").mockResolvedValue(usuarioSimulado);
@@ -191,7 +194,8 @@ describe("Controlador de usuarios", () => {
         const datosUsuario = {
             nombre: "Admin",
             correo: "admin@arcadex.com",
-            password: "123456"
+            password: "123456",
+            rol:"admin"
         };
 
         const passwordEncriptada = "password_encriptado";
@@ -200,7 +204,8 @@ describe("Controlador de usuarios", () => {
             _id: "123",
             nombre: "Admin",
             correo: "admin@arcadex.com",
-            password: passwordEncriptada
+            password: passwordEncriptada,
+            rol:"user"
         };
 
         jest.spyOn(Usuario, "findOne").mockResolvedValue(null);
@@ -231,7 +236,8 @@ describe("Controlador de usuarios", () => {
         expect(Usuario.create).toHaveBeenCalledWith({
             nombre: "Admin",
             correo: "admin@arcadex.com",
-            password: passwordEncriptada
+            password: passwordEncriptada,
+            rol:"user"
         });
 
         expect(res.status).toHaveBeenCalledWith(201);
@@ -241,7 +247,8 @@ describe("Controlador de usuarios", () => {
             usuario: {
                 id: "123",
                 nombre: "Admin",
-                correo: "admin@arcadex.com"
+                correo: "admin@arcadex.com",
+                rol:"user"
             }
         });
 

@@ -3,14 +3,30 @@ import request from "supertest";
 
 import app from "../../src/app.js";
 import Producto from "../../src/models/Producto.js";
+import Usuario from "../../src/models/Usuario.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
 dotenv.config();
 
 afterEach(() => {
-    jest.resetAllMocks();
+    jest.restoreAllMocks();
 });
+
+function crearToken() {
+    return jwt.sign(
+        { id: "usuario123" },
+        process.env.JWT_SECRET
+    );
+}
+
+function simularAdministrador() {
+    jest.spyOn(Usuario, "findById").mockResolvedValue({
+        _id: "usuario123",
+        nombre: "Administrador",
+        rol: "admin"
+    });
+}
 
 describe("Rutas de productos", () => {
     test("GET /api/productos debe devolver todos los productos", async () => {
@@ -103,12 +119,10 @@ describe("Rutas de productos", () => {
         });
     });
 
-    test("POST /api/productos debe permitir el acceso con un token válido", async () => {
+    test("POST /api/productos debe permitir el acceso con un token válido de administrador", async () => {
+        const token = crearToken();
 
-        const token = jwt.sign(
-            { id: "usuario123" },
-            process.env.JWT_SECRET
-        );
+        simularAdministrador();
 
         const productoSimulado = {
             _id: "789",
@@ -135,12 +149,41 @@ describe("Rutas de productos", () => {
         expect(respuesta.body).toEqual(productoSimulado);
     });
 
+    test("POST /api/productos debe rechazar a un usuario normal", async () => {
+        const token = crearToken();
+
+        jest.spyOn(Usuario, "findById").mockResolvedValue({
+            _id: "usuario123",
+            nombre: "Usuario",
+            rol: "user"
+        });
+
+        const crearProducto = jest.spyOn(Producto, "create");
+
+        const respuesta = await request(app)
+            .post("/api/productos")
+            .set("Authorization", `Bearer ${token}`)
+            .send({
+                nombre: "Elden Ring",
+                precio: 899,
+                cantidad: 10,
+                tipo: "juegos"
+            });
+
+        expect(respuesta.status).toBe(403);
+
+        expect(respuesta.body).toEqual({
+            mensaje: "No tienes permisos para realizar esta operación"
+        });
+
+        expect(crearProducto).not.toHaveBeenCalled();
+    });
+
     test("PUT /api/productos/:id debe actualizar un producto", async () => {
 
-        const token = jwt.sign(
-            { id: "usuario123" },
-            process.env.JWT_SECRET
-        );
+        const token = crearToken();
+
+        simularAdministrador();
 
         const productoActualizado = {
             _id: "123",
@@ -170,10 +213,9 @@ describe("Rutas de productos", () => {
 
     test("PUT /api/productos/:id debe responder 404 si el producto no existe", async () => {
 
-        const token = jwt.sign(
-            { id: "usuario123" },
-            process.env.JWT_SECRET
-        );
+        const token = crearToken();
+
+        simularAdministrador();
 
         jest.spyOn(Producto, "findByIdAndUpdate").mockResolvedValue(null);
 
@@ -194,12 +236,42 @@ describe("Rutas de productos", () => {
         });
     });
 
+    test("PUT /api/productos/:id debe rechazar a un usuario normal", async () => {
+
+        const token = crearToken();
+
+        jest.spyOn(Usuario, "findById").mockResolvedValue({
+            _id: "usuario123",
+            nombre: "Usuario",
+            rol: "user"
+        });
+
+        const actualizarProducto = jest.spyOn(Producto, "findByIdAndUpdate");
+
+        const respuesta = await request(app)
+            .put("/api/productos/123")
+            .set("Authorization", `Bearer ${token}`)
+            .send({
+                nombre: "Elden Ring",
+                precio: 899,
+                cantidad: 10,
+                tipo: "juegos"
+            });
+
+        expect(respuesta.status).toBe(403);
+
+        expect(respuesta.body.mensaje).toBe(
+            "No tienes permisos para realizar esta operación"
+        );
+
+        expect(actualizarProducto).not.toHaveBeenCalled();
+    });
+
     test("DELETE /api/productos/:id debe eliminar un producto", async () => {
 
-        const token = jwt.sign(
-            { id: "usuario123" },
-            process.env.JWT_SECRET
-        );
+        const token = crearToken();
+
+        simularAdministrador();
 
         jest.spyOn(Producto, "findByIdAndDelete").mockResolvedValue({
                 _id: "123",
@@ -222,10 +294,9 @@ describe("Rutas de productos", () => {
 
     test("DELETE /api/productos/:id debe responder 404 si el producto no existe", async () => {
 
-        const token = jwt.sign(
-            { id: "usuario123" },
-            process.env.JWT_SECRET
-        );
+        const token = crearToken();
+
+        simularAdministrador();
 
         jest.spyOn(Producto, "findByIdAndDelete").mockResolvedValue(null);
 
@@ -238,5 +309,30 @@ describe("Rutas de productos", () => {
         expect(respuesta.body).toEqual({
             mensaje: "Producto no encontrado"
         });
+    });
+
+    test("DELETE /api/productos/:id debe rechazar a un usuario normal", async () => {
+
+        const token = crearToken();
+
+        jest.spyOn(Usuario, "findById").mockResolvedValue({
+            _id: "usuario123",
+            nombre: "Usuario",
+            rol: "user"
+        });
+
+        const eliminarProducto = jest.spyOn(Producto, "findByIdAndDelete");
+
+        const respuesta = await request(app)
+            .delete("/api/productos/123")
+            .set("Authorization", `Bearer ${token}`);
+
+        expect(respuesta.status).toBe(403);
+
+        expect(respuesta.body.mensaje).toBe(
+            "No tienes permisos para realizar esta operación"
+        );
+
+        expect(eliminarProducto).not.toHaveBeenCalled();
     });
 });

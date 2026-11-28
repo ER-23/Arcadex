@@ -21,7 +21,8 @@ describe("Rutas de autenticación", () => {
             _id: "usuario123",
             nombre: "Administrador",
             correo: "admin@arcadex.com",
-            password: "password_encriptado"
+            password: "password_encriptado",
+            rol: "admin"
         };
 
         jest.spyOn(Usuario, "findOne").mockResolvedValue(usuarioSimulado);
@@ -44,7 +45,8 @@ describe("Rutas de autenticación", () => {
         expect(respuesta.body.usuario).toEqual({
             id: "usuario123",
             nombre: "Administrador",
-            correo: "admin@arcadex.com"
+            correo: "admin@arcadex.com",
+            rol: "admin"
         });
     });
 
@@ -54,7 +56,8 @@ describe("Rutas de autenticación", () => {
             _id: "usuario123",
             nombre: "Administrador",
             correo: "admin@arcadex.com",
-            password: "password_encriptado"
+            password: "password_encriptado",
+            rol: "admin"
         };
 
         jest.spyOn(Usuario, "findOne").mockResolvedValue(usuarioSimulado);
@@ -111,7 +114,8 @@ describe("Rutas de autenticación", () => {
             _id: "usuario456",
             nombre: "Nuevo Administrador",
             correo: "nuevo@arcadex.com",
-            password: "password_encriptado"
+            password: "password_encriptado",
+            rol: "user"
         };
 
         jest.spyOn(Usuario, "create").mockResolvedValue(usuarioCreado);
@@ -121,7 +125,8 @@ describe("Rutas de autenticación", () => {
             .send({
                 nombre: "Nuevo Administrador",
                 correo: "nuevo@arcadex.com",
-                password: "password123"
+                password: "password123",
+                rol: "admin"
             });
 
         expect(respuesta.status).toBe(201);
@@ -131,7 +136,8 @@ describe("Rutas de autenticación", () => {
             usuario: {
                 id: "usuario456",
                 nombre: "Nuevo Administrador",
-                correo: "nuevo@arcadex.com"
+                correo: "nuevo@arcadex.com",
+                rol: "user"
             }
         });
 
@@ -140,7 +146,8 @@ describe("Rutas de autenticación", () => {
         expect(Usuario.create).toHaveBeenCalledWith({
             nombre: "Nuevo Administrador",
             correo: "nuevo@arcadex.com",
-            password: "password_encriptado"
+            password: "password_encriptado",
+            rol: "user"
         });
     });
 
@@ -178,7 +185,8 @@ describe("Rutas de autenticación", () => {
             _id: "usuario123",
             nombre: "Administrador",
             correo: "admin@arcadex.com",
-            password: "password_encriptado"
+            password: "password_encriptado",
+            rol: "user"
         };
 
         jest.spyOn(Usuario, "findOne").mockResolvedValue(usuarioExistente);
