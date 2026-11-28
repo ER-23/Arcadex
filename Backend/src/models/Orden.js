@@ -51,6 +51,11 @@ const ordenSchema = new mongoose.Schema({
         type: String,
         enum: ["pendiente", "pagado", "rechazado", "cancelado"],
         default: "pendiente"
+    },
+
+    inventarioDescontado: {
+        type: Boolean,
+        default: false
     }
 
 }, {

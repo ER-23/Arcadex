@@ -6,7 +6,10 @@ import Usuario from "../models/Usuario.js";
 import Producto from "../models/Producto.js";
 import Orden from "../models/Orden.js";
 
-import { crearOrdenMercadoPago } from "../config/mercadoPago.js";
+import { crearOrdenMercadoPago,
+         consultarOrdenMercadoPago,
+         verificarFirmaWebhook
+ } from "../config/mercadoPago.js";
 
 export const crearOrden = async (req, res, next) => {
     try {
@@ -135,6 +138,156 @@ export const crearOrden = async (req, res, next) => {
                 estado: nuevaOrden.estado
             },
             checkoutUrl: resultado.checkout_url
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const procesarWebhook = async (req, res, next) => {
+    try {
+
+        // 1. Verificar que la notificación sea auténtica
+        if (!verificarFirmaWebhook(req)) {
+            return res.status(401).json({
+                mensaje: "Firma de webhook no válida"
+            });
+        }
+
+        // 2. Obtener el ID de la orden notificada
+        const orderId = req.query["data.id"];
+
+        if (!orderId) {
+            return res.status(400).json({
+                mensaje: "No se recibió el ID de la orden"
+            });
+        }
+
+        // 3. Consultar la orden directamente en Mercado Pago
+        const ordenMP = await consultarOrdenMercadoPago(orderId);
+
+        // 4. Buscar nuestra orden en MongoDB
+        const ordenLocal = await Orden.findOne({
+            mercadoPagoOrderId: orderId
+        });
+
+        if (!ordenLocal) {
+            const error = new Error(
+                "No se encontró la orden correspondiente en Arcadex"
+            );
+            error.status = 404;
+            throw error;
+        }
+
+        // 5. Comprobar que los datos coincidan
+        const totalMP = Math.round(Number(ordenMP.total_amount) * 100);
+        const totalLocal = Math.round(ordenLocal.total * 100);
+
+        if (
+            ordenMP.id !== orderId ||
+            ordenMP.external_reference !== ordenLocal.referenciaExterna ||
+            ordenMP.currency_id !== "MXN" ||
+            !Number.isFinite(totalMP) ||
+            totalMP !== totalLocal
+        ) {
+            const error = new Error(
+                "Los datos de la orden no coinciden"
+            );
+            error.status = 400;
+            throw error;
+        }
+
+        // 6. Determinar el estado confirmado por Mercado Pago
+        let nuevoEstado = null;
+
+        if (
+            ordenMP.status === "processed" &&
+            ordenMP.status_detail === "accredited"
+        ) {
+            nuevoEstado = "pagado";
+        } else if (ordenMP.status === "failed") {
+            nuevoEstado = "rechazado";
+        } else if (ordenMP.status === "canceled") {
+            nuevoEstado = "cancelado";
+        }
+
+        // Los estados intermedios no requieren cambios
+        if (!nuevoEstado) {
+            return res.status(200).json({
+                mensaje: "Notificación recibida",
+                estado: ordenMP.status
+            });
+        }
+
+        // 7. Actualizar la orden y el inventario
+        const session = await mongoose.startSession();
+
+        try {
+
+            await session.withTransaction(async () => {
+
+                const orden = await Orden.findById(
+                    ordenLocal._id
+                ).session(session);
+
+                if (!orden) {
+                    throw new Error("La orden ya no existe");
+                }
+
+                // Evitar que una notificación repetida
+                // vuelva a modificar una orden ya procesada
+                if (orden.estado === "pagado") {
+                    return;
+                }
+
+                if (
+                    nuevoEstado !== "pagado" &&
+                    orden.estado !== "pendiente"
+                ) {
+                    return;
+                }
+
+                if (nuevoEstado === "pagado") {
+
+                    // Descontar cada producto de forma segura
+                    for (const item of orden.productos) {
+
+                        const resultado = await Producto.updateOne(
+                            {
+                                _id: item.producto,
+                                cantidad: { $gte: item.cantidad }
+                            },
+                            {
+                                $inc: {
+                                    cantidad: -item.cantidad
+                                }
+                            },
+                            { session }
+                        );
+
+                        if (resultado.modifiedCount !== 1) {
+                            throw new Error(
+                                `No hay inventario suficiente para ${item.nombre}`
+                            );
+                        }
+                    }
+
+                    orden.inventarioDescontado = true;
+                }
+
+                orden.estado = nuevoEstado;
+
+                await orden.save({ session });
+            });
+
+        } finally {
+            await session.endSession();
+        }
+
+        return res.status(200).json({
+            mensaje: "Notificación procesada correctamente",
+            estado: nuevoEstado
         });
 
     } catch (error) {
