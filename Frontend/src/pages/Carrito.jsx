@@ -43,7 +43,11 @@ function Carrito() {
             window.location.href = resultado.checkoutUrl;
 
         } catch (error) {
-            setError(error.message);
+            const err = error.message === "jwt malformed"
+                ? "Inicia sesión para realizar la compra."
+                : error.message;
+
+            setError(err);
             setCargando(false);
         }
     }
